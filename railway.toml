@@ -1,0 +1,12 @@
+# UltraBoost Backend API - Railway Configuration
+# Powered by BoostNova
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/docs"
+healthcheckTimeout = 300
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3

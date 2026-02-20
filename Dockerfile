@@ -45,12 +45,13 @@ COPY bots/scripts ./bots/scripts
 # Create necessary directories
 RUN mkdir -p bots/instances bots/conf bots/credentials bots/data bots/archived
 
-# Expose port
-EXPOSE 8000
+# Railway provides PORT as environment variable, default to 8000
+ENV PORT=8000
+EXPOSE ${PORT}
 
 # Set environment variables to ensure conda env is used
 ENV PATH="/opt/conda/envs/hummingbot-api/bin:$PATH"
 ENV CONDA_DEFAULT_ENV=hummingbot-api
 
-# Run the application
-ENTRYPOINT ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Use shell form so PORT is expanded at runtime
+CMD uvicorn main:app --host 0.0.0.0 --port ${PORT}
